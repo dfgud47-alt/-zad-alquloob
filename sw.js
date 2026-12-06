@@ -1,28 +1,14 @@
-const C = "zad-quloob-v3";
-const F = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png"
-];
-
-self.addEventListener("install", e =>
-  e.waitUntil(caches.open(C).then(c => c.addAll(F)))
-);
-
-self.addEventListener("activate", e =>
-  e.waitUntil(
-    caches.keys().then(a =>
-      Promise.all(a.filter(k => k !== C).map(k => caches.delete(k)))
-    )
-  )
-);
-
-self.addEventListener("fetch", e =>
-  e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
-  )
-);
+const CACHE_NAME = "zad-alquloob-v4";
+const FILES = ["./","./index.html","./style.css","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+self.addEventListener("install", event => {
+ event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
+ self.skipWaiting();
+});
+self.addEventListener("activate", event => {
+ event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
+ self.clients.claim();
+});
+self.addEventListener("fetch", event => {
+ if(event.request.method !== "GET") return;
+ event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+});
