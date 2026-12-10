@@ -10,6 +10,11 @@
 <title>زاد القلوب</title>
 </head>
 <body>
+<div id="setupOverlay" class="setup-overlay" hidden>
+ <div class="setup-box"><h2>مرحبًا بكِ في زاد القلوب</h2><p>اختاري الجنس لإعداد التطبيق بالشكل المناسب.</p>
+ <label for="genderSelect">الجنس</label><select id="genderSelect"><option value="">اختاري</option><option value="female">أنثى</option><option value="male">ذكر</option></select>
+ <button id="saveProfile">بدء الاستخدام</button></div>
+</div>
 <header>
   <div class="sun">☀</div><small>رفيق يومي للخير</small>
   <h1>زاد القلوب</h1><p>خطوات صغيرة، وأيام عامرة بالطاعة</p>
@@ -24,9 +29,18 @@
 </nav>
 <section id="today" class="panel active">
   <h2>رفيق العبادات</h2>
-  <div class="excuse"><div><b>عذر الحيض</b><p>استثني الصلوات والنوافل والصيام من الحساب في أيام العذر، وتبقى الأذكار متاحة.</p></div><input id="periodToggle" type="checkbox" aria-label="تسجيل عذر الحيض"></div>
+  <div class="excuse" id="periodBox"><div><b>عذر الحيض</b><p>استثني الصلوات والنوافل والصيام من الحساب في أيام العذر، وتبقى الأذكار متاحة.</p></div><input id="periodToggle" type="checkbox" aria-label="تسجيل عذر الحيض"></div>
   <div class="card"><b>إنجاز اليوم <span id="progressText">٠٪</span></b><div class="bar"><i id="progressBar"></i></div><small id="progressHint"></small></div>
   <div id="taskGroups"></div>
+  <div id="kahfGroup" class="fasting-group" hidden></div>
+  <details class="reminder-settings"><summary>إعدادات التذكير والإشعارات</summary>
+   <p class="hint">تصل التذكيرات أثناء فتح التطبيق. قد لا تعمل المواعيد إذا أُغلق المتصفح أو أوقف النظام عمله في الخلفية.</p>
+   <label>أذكار الصباح <input type="time" id="morningTime" value="07:00"></label>
+   <label>أذكار المساء <input type="time" id="eveningTime" value="17:00"></label>
+   <label>أذكار النوم <input type="time" id="sleepTime" value="21:30"></label>
+   <label>تذكير الصيام <input type="time" id="fastTime" value="20:00"></label>
+   <button id="enableReminders">تفعيل التذكيرات</button><small id="reminderStatus"></small>
+  </details>
   <div id="fastingGroup" class="fasting-group"></div>
   <p class="hint">الصيام الاختياري ليس شرطًا للحصول على نجمة الأسبوع.</p>
   <p class="note">المتابعة عون على الخير، وليست بابًا للضغط أو الشعور بالتقصير.</p>

@@ -1,15 +1,18 @@
 const groups=[
  {title:"🕌 الصلوات في وقتها",items:[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]],ex:true},
  {title:"🌤️ الترديد وراء الأذان",items:[["af","أذان الفجر"],["ad","أذان الظهر"],["aa","أذان العصر"],["am","أذان المغرب"],["ai","أذان العشاء"]],ex:false},
- {title:"🤎 النوافل",items:[["duha","صلاة الضحى"],["qiyam","قيام الليل"],["witr","الوتر"]],ex:true},
+ {title:"🤎 النوافل",items:[["qiyam","قيام الليل"],["duha","صلاة الضحى"],["witr","الوتر"]],ex:true},
  {title:"🌿 السنن الرواتب (12 ركعة)",items:[["rawatibFajr","ركعتان قبل الفجر"],["rawatibDhuhrBefore","أربع ركعات قبل الظهر"],["rawatibDhuhrAfter","ركعتان بعد الظهر"],["rawatibMaghrib","ركعتان بعد المغرب"],["rawatibIsha","ركعتان بعد العشاء"]],ex:true},
  {title:"🌿 الأذكار",items:[["morning","أذكار الصباح"],["evening","أذكار المساء"],["sleep","أذكار النوم"]],ex:false}
 ];
 const items=groups.flatMap(g=>g.items.map(([id,name])=>({id,name,ex:g.ex})));
 const key="zadAlquloobV1";
 let db={}; try{db=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){db={}}
+let profile={};try{profile=JSON.parse(localStorage.getItem("zadAlquloobProfile")||"{}")||{}}catch(e){profile={}}
+let reminderPrefs={};try{reminderPrefs=JSON.parse(localStorage.getItem("zadAlquloobReminders")||"{}")||{}}catch(e){reminderPrefs={}}
 let selected=localDate(new Date()),vm=new Date(),sm=new Date();
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function applyProfile(){document.getElementById("periodBox").hidden=profile.gender!=="female";document.getElementById("setupOverlay").hidden=!!profile.gender;}
 function rec(d=selected){return db[d]||(db[d]={checks:{},period:false,fasts:{}})}
 function save(){localStorage.setItem(key,JSON.stringify(db))}
 function num(n){return new Intl.NumberFormat("ar").format(n)}
@@ -47,7 +50,7 @@ function renderToday(){
  const date=new Date(selected+"T12:00:00");
  document.getElementById("todayLabel").textContent=date.toLocaleDateString("ar",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
  document.getElementById("hijriToday").textContent=hijriLabel(date);
- document.getElementById("periodToggle").checked=!!r.period;
+ document.getElementById("periodToggle").checked=profile.gender==="female"&&!!r.period;
  document.getElementById("taskGroups").innerHTML=groups.map(g=>`<h3 class="group-title">${g.title}</h3><div class="task-card">${g.items.map(([id,name])=>{
   const it=items.find(x=>x.id===id),off=!allowed(it,r);
   return `<div class="task-row ${off?"disabled":""}"><input type="checkbox" data-id="${id}" id="${id}" ${r.checks&&r.checks[id]?"checked":""} ${off?"disabled":""}><label for="${id}">${name}</label>${off?'<span class="tag">مستثناة بالعذر</span>':""}</div>`;
@@ -57,6 +60,8 @@ function renderToday(){
  document.getElementById("progressBar").style.width=t.p+"%";
  document.getElementById("progressHint").textContent=`${num(t.done)} من ${num(t.n)} عبادات مسجلة.`;
  renderFasts(r,date);
+ const kg=document.getElementById("kahfGroup");
+ if(date.getDay()===5){kg.hidden=false;kg.innerHTML=`<h3>📖 ورد الجمعة</h3><div class="fasting-item"><input type="checkbox" id="kahfCheck" ${r.checks&&r.checks.kahf?"checked":""}><label for="kahfCheck">قراءة سورة الكهف</label></div>`;document.getElementById("kahfCheck").onchange=e=>{r.checks.kahf=e.target.checked;save()};}else{kg.hidden=true;kg.innerHTML=""}
 }
 function renderFasts(r,date){
  const h=hijriParts(date),dow=date.getDay(),isMon=dow===1,isThu=dow===4,isWhite=[13,14,15].includes(h.day);
@@ -94,12 +99,16 @@ function renderStars(){
  document.getElementById("starGarden").innerHTML=weeks.length?weeks.map((w,i)=>`<div class="garden-star"><span>⭐</span><b>الأسبوع ${num(i+1)}</b><small>${w.key} · ${num(w.avg)}٪</small></div>`).join(""):'<p class="hint">ستظهر نجمتك الأولى هنا بعد إكمال أسبوعكِ.</p>';
 }
 function renderAll(){renderToday();renderCal();renderStats();renderStars()}
-document.getElementById("periodToggle").onchange=e=>{const r=rec();r.period=e.target.checked;r.fasts=r.fasts||{};if(r.period)r.fasts={};save();renderAll()};
+document.getElementById("periodToggle").onchange=e=>{if(profile.gender!=="female")return;const r=rec();r.period=e.target.checked;r.fasts=r.fasts||{};if(r.period)r.fasts={};save();renderAll()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
 function shift(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}
 document.getElementById("prevMonth").onclick=()=>{vm=shift(vm,-1);renderCal()};
 document.getElementById("nextMonth").onclick=()=>{vm=shift(vm,1);renderCal()};
 document.getElementById("statsPrev").onclick=()=>{sm=shift(sm,-1);renderStats()};
 document.getElementById("statsNext").onclick=()=>{sm=shift(sm,1);renderStats()};
-renderAll();
+document.getElementById("saveProfile").onclick=()=>{const gender=document.getElementById("genderSelect").value;if(!gender){alert("اختاري الجنس أولًا");return}profile={gender};localStorage.setItem("zadAlquloobProfile",JSON.stringify(profile));applyProfile();renderAll()};
+function loadReminderFields(){["morningTime","eveningTime","sleepTime","fastTime"].forEach(id=>{if(reminderPrefs[id])document.getElementById(id).value=reminderPrefs[id]})}
+function reminderTick(){if(!("Notification" in window)||Notification.permission!=="granted")return;const now=new Date(),day=localDate(now),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");const labels={morningTime:"حان وقت أذكار الصباح",eveningTime:"حان وقت أذكار المساء",sleepTime:"حان وقت أذكار النوم",fastTime:"تذكير بالصيام النافلة غدًا"};Object.keys(labels).forEach(id=>{if(reminderPrefs[id]===hm){const k="zadReminder_"+day+"_"+id;if(!localStorage.getItem(k)){new Notification("زاد القلوب",{body:labels[id]});localStorage.setItem(k,"1")}}})}
+document.getElementById("enableReminders").onclick=async()=>{if(!("Notification" in window)){document.getElementById("reminderStatus").textContent="هذا المتصفح لا يدعم الإشعارات.";return}const permission=await Notification.requestPermission();if(permission!=="granted"){document.getElementById("reminderStatus").textContent="لم يتم السماح بالإشعارات.";return}["morningTime","eveningTime","sleepTime","fastTime"].forEach(id=>reminderPrefs[id]=document.getElementById(id).value);localStorage.setItem("zadAlquloobReminders",JSON.stringify(reminderPrefs));document.getElementById("reminderStatus").textContent="تم تفعيل التذكيرات أثناء فتح التطبيق.";reminderTick()};
+loadReminderFields();applyProfile();renderAll();setInterval(reminderTick,30000);
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
