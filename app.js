@@ -1,9 +1,10 @@
 const groups=[
  {title:"🕌 الصلوات في وقتها",items:[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]],ex:true},
  {title:"🌤️ الترديد وراء الأذان",items:[["af","أذان الفجر"],["ad","أذان الظهر"],["aa","أذان العصر"],["am","أذان المغرب"],["ai","أذان العشاء"]],ex:false},
- {title:"🤎 النوافل",items:[["qiyam","قيام الليل"],["duha","صلاة الضحى"],["witr","الوتر"]],ex:true},
+ {title:"🤎 النوافل",items:[["qiyam","قيام الليل"],["duha","صلاة الضحى"],["shaf","صلاة الشفع"],["witr","الوتر"]],ex:true},
  {title:"🌿 السنن الرواتب (12 ركعة)",items:[["rawatibFajr","ركعتان قبل الفجر"],["rawatibDhuhrBefore","أربع ركعات قبل الظهر"],["rawatibDhuhrAfter","ركعتان بعد الظهر"],["rawatibMaghrib","ركعتان بعد المغرب"],["rawatibIsha","ركعتان بعد العشاء"]],ex:true},
- {title:"🌿 الأذكار",items:[["morning","أذكار الصباح"],["evening","أذكار المساء"],["sleep","أذكار النوم"]],ex:false}
+ {title:"🌿 الأذكار",items:[["waking","أذكار الاستيقاظ"],["morning","أذكار الصباح"],["evening","أذكار المساء"],["sleep","أذكار النوم"]],ex:false},
+ {title:"🌸 سنن الاستيقاظ والنوم",items:[["siwak","السواك"],["wuduSleep","الوضوء قبل النوم"]],ex:false}
 ];
 const items=groups.flatMap(g=>g.items.map(([id,name])=>({id,name,ex:g.ex})));
 const key="zadAlquloobV1";
@@ -32,7 +33,7 @@ function weekResult(start){
  let days=0,sum=0;
  for(let i=0;i<7;i++){
   const d=new Date(start);d.setDate(d.getDate()+i);const r=db[localDate(d)];
-  if(!r)continue;
+  if(!r||r.period)continue;
   const t=total(r);
   if(t.n===0)continue;
   days++;sum+=t.p;
@@ -58,7 +59,7 @@ function renderToday(){
  document.querySelectorAll("[data-id]").forEach(el=>el.onchange=e=>{r.checks[e.target.dataset.id]=e.target.checked;save();renderAll()});
  const t=total(r);document.getElementById("progressText").textContent=num(t.p)+"٪";
  document.getElementById("progressBar").style.width=t.p+"%";
- document.getElementById("progressHint").textContent=`${num(t.done)} من ${num(t.n)} عبادات مسجلة.`;
+ document.getElementById("progressHint").textContent=`${num(t.done)} من ${num(t.n)} أعمال متاحة للتسجيل.`;
  renderFasts(r,date);
  const kg=document.getElementById("kahfGroup");
  if(date.getDay()===5){kg.hidden=false;kg.innerHTML=`<h3>📖 ورد الجمعة</h3><div class="fasting-item"><input type="checkbox" id="kahfCheck" ${r.checks&&r.checks.kahf?"checked":""}><label for="kahfCheck">قراءة سورة الكهف</label></div>`;document.getElementById("kahfCheck").onchange=e=>{r.checks.kahf=e.target.checked;save()};}else{kg.hidden=true;kg.innerHTML=""}
@@ -89,8 +90,8 @@ function renderCal(){
 }
 function monthRecords(d){const target=hijriParts(d),a=[];Object.keys(db).forEach(k=>{const dt=new Date(k+"T12:00:00"),h=hijriParts(dt);if(h.year===target.year&&h.month===target.month)a.push(db[k])});return a}
 function renderStats(){
- document.getElementById("statsMonth").textContent=hijriLabel(sm).replace(/^[^،]+،\s*/,"");
- const rs=monthRecords(sm),active=rs.filter(r=>total(r).done>0).length,exc=rs.filter(r=>r.period).length,valid=rs.filter(r=>total(r).n),avg=valid.length?Math.round(valid.reduce((s,r)=>s+total(r).p,0)/valid.length):0;
+ document.getElementById("statsMonth").textContent=hijriLabel(sm).replace(/^[^،]+،\\s*/,"");
+ const rs=monthRecords(sm),active=rs.filter(r=>total(r).done>0).length,exc=rs.filter(r=>r.period).length,valid=rs.filter(r=>!r.period&&total(r).n),avg=valid.length?Math.round(valid.reduce((s,r)=>s+total(r).p,0)/valid.length):0;
  document.getElementById("activeDays").textContent=num(active);document.getElementById("average").textContent=num(avg)+"٪";document.getElementById("excuseDays").textContent=num(exc);
  document.getElementById("taskStats").innerHTML=items.map(i=>{const a=rs.filter(r=>allowed(i,r)),done=a.filter(r=>r.checks&&r.checks[i.id]).length,p=a.length?Math.round(done/a.length*100):0;return `<div class="statrow">${i.name}<b>${num(done)} / ${num(a.length)} · ${num(p)}٪</b><div class="mini"><i style="width:${p}%"></i></div></div>`}).join("");
 }
