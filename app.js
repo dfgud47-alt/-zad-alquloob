@@ -9,11 +9,11 @@ const groups=[
 const items=groups.flatMap(g=>g.items.map(([id,name])=>({id,name,ex:g.ex})));
 const key="zadAlquloobV1";
 let db={}; try{db=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){db={}}
-let profile={};try{profile=JSON.parse(localStorage.getItem("zadAlquloobProfile")||"{}")||{}}catch(e){profile={}}
+let profile={gender:"female"};
 let reminderPrefs={};try{reminderPrefs=JSON.parse(localStorage.getItem("zadAlquloobReminders")||"{}")||{}}catch(e){reminderPrefs={}}
 let selected=localDate(new Date()),vm=new Date(),sm=new Date();
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function applyProfile(){document.getElementById("periodBox").hidden=profile.gender!=="female";document.getElementById("setupOverlay").hidden=!!profile.gender;}
+function applyProfile(){document.getElementById("periodBox").hidden=false;}
 function rec(d=selected){return db[d]||(db[d]={checks:{},period:false,fasts:{}})}
 function save(){localStorage.setItem(key,JSON.stringify(db))}
 function num(n){return new Intl.NumberFormat("ar").format(n)}
@@ -84,7 +84,6 @@ function renderStats(){
 function renderStars(){const weeks=earnedWeeks();document.getElementById("starCount").textContent=num(weeks.length);document.getElementById("starGarden").innerHTML=weeks.length?weeks.map((w,i)=>`<div class="garden-star"><span>⭐</span><b>الأسبوع ${num(i+1)}</b><small>${w.key} · ${num(w.avg)}٪</small></div>`).join(""):'<p class="hint">ستظهر نجمتك الأولى هنا بعد إكمال أسبوعكِ.</p>'}
 function renderAll(){renderToday();renderCal();renderStats();renderStars()}
 document.getElementById("periodToggle").addEventListener("click",()=>{
- if(profile.gender!=="female"){alert("ميزة عذر الحيض مخصصة لإعداد الأنثى. راجعي إعداد الجنس إذا لم يظهر الزر.");return}
  const r=rec();r.period=!r.period;
  if(r.period){r.fasts={};for(const it of items){if(it.ex&&r.checks)delete r.checks[it.id]}}
  save();renderAll()
@@ -93,7 +92,6 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.query
 function shift(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}
 document.getElementById("prevMonth").onclick=()=>{vm=shift(vm,-1);renderCal()};document.getElementById("nextMonth").onclick=()=>{vm=shift(vm,1);renderCal()};
 document.getElementById("statsPrev").onclick=()=>{sm=shift(sm,-1);renderStats()};document.getElementById("statsNext").onclick=()=>{sm=shift(sm,1);renderStats()};
-document.getElementById("saveProfile").onclick=()=>{const gender=document.getElementById("genderSelect").value;if(!gender){alert("اختاري الجنس أولًا");return}profile={gender};localStorage.setItem("zadAlquloobProfile",JSON.stringify(profile));applyProfile();renderAll()};
 function loadReminderFields(){["morningTime","eveningTime","sleepTime","fastTime"].forEach(id=>{if(reminderPrefs[id])document.getElementById(id).value=reminderPrefs[id]})}
 function reminderTick(){if(!("Notification"in window)||Notification.permission!=="granted")return;const now=new Date(),day=localDate(now),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),labels={morningTime:"حان وقت أذكار الصباح",eveningTime:"حان وقت أذكار المساء",sleepTime:"حان وقت أذكار النوم",fastTime:"تذكير بالصيام النافلة غدًا"};Object.keys(labels).forEach(id=>{if(reminderPrefs[id]===hm){const k="zadReminder_"+day+"_"+id;if(!localStorage.getItem(k)){new Notification("زاد القلوب",{body:labels[id]});localStorage.setItem(k,"1")}}})}
 document.getElementById("enableReminders").onclick=async()=>{if(!("Notification"in window)){document.getElementById("reminderStatus").textContent="هذا المتصفح لا يدعم الإشعارات.";return}const permission=await Notification.requestPermission();if(permission!=="granted"){document.getElementById("reminderStatus").textContent="لم يتم السماح بالإشعارات.";return}["morningTime","eveningTime","sleepTime","fastTime"].forEach(id=>reminderPrefs[id]=document.getElementById(id).value);localStorage.setItem("zadAlquloobReminders",JSON.stringify(reminderPrefs));document.getElementById("reminderStatus").textContent="تم تفعيل التذكيرات أثناء فتح التطبيق.";reminderTick()};
