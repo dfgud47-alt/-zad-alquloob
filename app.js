@@ -51,7 +51,10 @@ function renderToday(){
  const date=new Date(selected+"T12:00:00");
  document.getElementById("todayLabel").textContent=date.toLocaleDateString("ar",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
  document.getElementById("hijriToday").textContent=hijriLabel(date);
- document.getElementById("periodToggle").checked=profile.gender==="female"&&!!r.period;
+ const periodButton=document.getElementById("periodToggle");
+ periodButton.textContent=r.period?"إلغاء عذر الحيض":"تفعيل عذر الحيض";
+ periodButton.setAttribute("aria-pressed",String(!!r.period));
+ periodButton.classList.toggle("is-active",!!r.period);
  document.getElementById("taskGroups").innerHTML=groups.map(g=>`<h3 class="group-title">${g.title}</h3><div class="task-card">${g.items.map(([id,name])=>{
   const it=items.find(x=>x.id===id),off=!allowed(it,r);
   return `<div class="task-row ${off?"disabled":""}"><input type="checkbox" data-id="${id}" id="${id}" ${r.checks&&r.checks[id]?"checked":""} ${off?"disabled":""}><label for="${id}">${name}</label>${off?'<span class="tag">مستثناة بالعذر</span>':""}</div>`;
@@ -100,7 +103,15 @@ function renderStars(){
  document.getElementById("starGarden").innerHTML=weeks.length?weeks.map((w,i)=>`<div class="garden-star"><span>⭐</span><b>الأسبوع ${num(i+1)}</b><small>${w.key} · ${num(w.avg)}٪</small></div>`).join(""):'<p class="hint">ستظهر نجمتك الأولى هنا بعد إكمال أسبوعكِ.</p>';
 }
 function renderAll(){renderToday();renderCal();renderStats();renderStars()}
-document.getElementById("periodToggle").onchange=e=>{if(profile.gender!=="female")return;const r=rec();r.period=e.target.checked;r.fasts=r.fasts||{};if(r.period)r.fasts={};save();renderAll()};
+document.getElementById("periodToggle").addEventListener("click",()=>{
+ if(profile.gender!=="female")return;
+ const r=rec();
+ r.period=!r.period;
+ r.fasts=r.fasts||{};
+ if(r.period)r.fasts={};
+ save();
+ renderAll();
+});
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
 function shift(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}
 document.getElementById("prevMonth").onclick=()=>{vm=shift(vm,-1);renderCal()};
