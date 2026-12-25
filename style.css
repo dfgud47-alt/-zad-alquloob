@@ -11,12 +11,10 @@ nav button{flex:1;min-width:max-content;border:0;background:transparent;padding:
 .excuse,.card,.note{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.excuse{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .excuse p,.hint{font-size:.83rem;color:var(--muted);line-height:1.7;margin:5px 0}
 .period-button{flex:0 0 auto;min-width:132px;border:0;border-radius:12px;padding:12px 13px;background:var(--coffee);color:#fff;font:inherit;font-weight:800;box-shadow:0 2px 0 #4d3329;transition:background .15s,transform .15s}
-.period-button:active{transform:scale(.97)}
-.period-button.is-active{background:#a16f4c;box-shadow:0 2px 0 #704a38}
-.period-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.period-button:active{transform:scale(.97)}.period-button.is-active{background:#a16f4c;box-shadow:0 2px 0 #704a38}.period-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .card>b{display:flex;justify-content:space-between}.bar,.mini{height:8px;background:#eee3d7;border-radius:20px;margin:10px 0;overflow:hidden}.bar i,.mini i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a87958,#e7bb78)}
 small{color:var(--muted)}.group-title{font-size:1rem;color:#80583f;margin:20px 4px 8px}.task-card{background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:4px 13px}
-.task-row{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid #f0e7dc}.task-row:last-child{border:0}.task-row input{width:21px;height:21px;accent-color:#8c705a}.task-row label{flex:1;font-weight:600}.task-row.disabled{opacity:.52}.task-row.disabled label{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#8c786b}.tag{font-size:.7rem;color:#967a65}
+.task-row{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid #f0e7dc}.task-row:last-child{border:0}.task-row input{width:21px;height:21px;accent-color:#8c705a}.task-row label{flex:1;font-weight:600}
 .note{font-size:.83rem;line-height:1.7;color:#846d5e;background:#f2e7d9}.month{display:flex;justify-content:space-between;align-items:center;background:var(--cream);padding:8px 12px;border:1px solid var(--line);border-radius:13px;margin:12px 0}
 .month button{border:0;border-radius:9px;background:#efe2d4;color:#684b39;width:35px;height:34px;font-size:1.4rem}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekdays{text-align:center;color:#967c68;font-size:.75rem;margin-bottom:7px}
 .day{border:1px solid var(--line);border-radius:10px;background:var(--cream);min-height:47px;color:var(--ink)}.day.done{background:#e2e9dc}.day.some{background:#f5e5cf}.day.excuse{background:#eee0d8}.day.blank{visibility:hidden}.day.today{outline:2px solid #bc8b65}.day small{display:block;font-size:.6rem}

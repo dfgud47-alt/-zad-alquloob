@@ -15,62 +15,19 @@
  <label for="genderSelect">الجنس</label><select id="genderSelect"><option value="">اختاري</option><option value="female">أنثى</option><option value="male">ذكر</option></select>
  <button id="saveProfile">بدء الاستخدام</button></div>
 </div>
-<header>
-  <div class="sun">☀</div><small>رفيق يومي للخير</small>
-  <h1>زاد القلوب</h1><p>خطوات صغيرة، وأيام عامرة بالطاعة</p>
-  <span id="todayLabel"></span><div class="hijri-label" id="hijriToday"></div>
-</header>
+<header><div class="sun">☀</div><small>رفيق يومي للخير</small><h1>زاد القلوب</h1><p>خطوات صغيرة، وأيام عامرة بالطاعة</p><span id="todayLabel"></span><div class="hijri-label" id="hijriToday"></div></header>
 <main>
-<nav>
-  <button class="active" data-tab="today">عبادات اليوم</button>
-  <button data-tab="calendar">تقويم الاستمرارية</button>
-  <button data-tab="stats">إحصائية الشهر</button>
-  <button data-tab="stars">حديقة النجوم</button>
-</nav>
+<nav><button class="active" data-tab="today">عبادات اليوم</button><button data-tab="calendar">تقويم الاستمرارية</button><button data-tab="stats">إحصائية الشهر</button><button data-tab="stars">حديقة النجوم</button></nav>
 <section id="today" class="panel active">
-  <h2>رفيق العبادات</h2>
-  <div class="excuse" id="periodBox"><div><b>عذر الحيض</b><p>تُستثنى الصلوات والنوافل والصيام من المهام والحساب في أيام العذر، ولا تُحسب هذه الأيام أيام تقصير. وتبقى الأذكار والترديد وراء الأذان وقراءة القرآن متاحة.</p></div><button type="button" id="periodToggle" class="period-button" aria-pressed="false">تفعيل عذر الحيض</button></div>
-  <div class="card"><b>إنجاز اليوم <span id="progressText">٠٪</span></b><div class="bar"><i id="progressBar"></i></div><small id="progressHint"></small></div>
-  <div id="taskGroups"></div>
-  <div id="kahfGroup" class="fasting-group" hidden></div>
-  <details class="reminder-settings"><summary>إعدادات التذكير والإشعارات</summary>
-   <p class="hint">تصل التذكيرات أثناء فتح التطبيق. قد لا تعمل المواعيد إذا أُغلق المتصفح أو أوقف النظام عمله في الخلفية.</p>
-   <label>أذكار الصباح <input type="time" id="morningTime" value="07:00"></label>
-   <label>أذكار المساء <input type="time" id="eveningTime" value="17:00"></label>
-   <label>أذكار النوم <input type="time" id="sleepTime" value="21:30"></label>
-   <label>تذكير الصيام <input type="time" id="fastTime" value="20:00"></label>
-   <button id="enableReminders">تفعيل التذكيرات</button><small id="reminderStatus"></small>
-  </details>
-  <div id="fastingGroup" class="fasting-group"></div>
-  <p class="hint">الصيام الاختياري ليس شرطًا للحصول على نجمة الأسبوع.</p>
-  <p class="note">المتابعة عون على الخير، وليست بابًا للضغط أو الشعور بالتقصير.</p>
+<h2>رفيق العبادات</h2>
+<div class="excuse" id="periodBox"><div><b>عذر الحيض</b><p>عند التفعيل تختفي مهام الصلوات والنوافل والسنن الرواتب والصيام من يوم العذر، ولا تدخل في الحساب. وتبقى الأذكار والترديد وراء الأذان متاحة.</p></div><button type="button" id="periodToggle" class="period-button" aria-pressed="false">تفعيل عذر الحيض</button></div>
+<div class="card"><b>إنجاز اليوم <span id="progressText">٠٪</span></b><div class="bar"><i id="progressBar"></i></div><small id="progressHint"></small></div>
+<div id="taskGroups"></div><div id="kahfGroup" class="fasting-group" hidden></div>
+<details class="reminder-settings"><summary>إعدادات التذكير والإشعارات</summary><p class="hint">تصل التذكيرات أثناء فتح التطبيق. قد لا تعمل المواعيد إذا أُغلق المتصفح أو أوقف النظام عمله في الخلفية.</p>
+<label>أذكار الصباح <input type="time" id="morningTime" value="07:00"></label><label>أذكار المساء <input type="time" id="eveningTime" value="17:00"></label><label>أذكار النوم <input type="time" id="sleepTime" value="21:30"></label><label>تذكير الصيام <input type="time" id="fastTime" value="20:00"></label><button id="enableReminders">تفعيل التذكيرات</button><small id="reminderStatus"></small></details>
+<div id="fastingGroup" class="fasting-group"></div><p class="hint">الصيام الاختياري ليس شرطًا للحصول على نجمة الأسبوع.</p><p class="note">المتابعة عون على الخير، وليست بابًا للضغط أو الشعور بالتقصير.</p>
 </section>
-<section id="calendar" class="panel">
-  <h2>تقويم الاستمرارية</h2>
-  <div class="month"><button id="prevMonth">‹</button><b id="monthTitle"></b><button id="nextMonth">›</button></div>
-  <div class="grid weekdays"><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
-  <div class="grid" id="calendarGrid"></div>
-  <p class="hint">اختاري يومًا لعرض تسجيلاته وتعديلها.</p>
-  <p class="legend">🟢 إنجاز جيد　🟡 بعض الإنجاز　🤎 عذر مسجل　⭐ أسبوع مكتمل</p>
-</section>
-<section id="stats" class="panel">
-  <h2>إحصائية الشهر</h2>
-  <div class="month"><button id="statsPrev">‹</button><b id="statsMonth"></b><button id="statsNext">›</button></div>
-  <div class="stats">
-    <article>أيام سُجل فيها إنجاز<strong id="activeDays">٠</strong></article>
-    <article>متوسط الإنجاز<strong id="average">٠٪</strong></article>
-    <article>أيام العذر<strong id="excuseDays">٠</strong></article>
-  </div>
-  <h3>متابعة كل عبادة</h3><div id="taskStats" class="card"></div>
-</section>
-<section id="stars" class="panel">
-  <h2>حديقة النجوم</h2>
-  <div class="garden-intro">كل نجمة تذكير بأسبوع بذلتِ فيه جهدكِ. لا تُمحى النجوم السابقة إذا تعثّر أسبوع جديد.</div>
-  <div class="star-summary"><strong id="starCount">٠</strong><span>نجوم مكتسبة</span></div>
-  <div id="starGarden" class="star-garden"></div>
-  <div class="hint">تُمنح النجمة عند بلوغ متوسط إنجاز ٨٠٪ على الأقل خلال خمسة أيام مؤهلة أو أكثر من الأسبوع. لا تدخل أيام الحيض ضمن الأيام المؤهلة، ولا يدخل الصيام الاختياري في الحساب.</div>
-</section>
-</main>
-<footer>زاد القلوب ✦ بياناتك محفوظة على هذا الجهاز</footer>
-<script src="./app.js"></script>
-</body></html>
+<section id="calendar" class="panel"><h2>تقويم الاستمرارية</h2><div class="month"><button id="prevMonth">‹</button><b id="monthTitle"></b><button id="nextMonth">›</button></div><div class="grid weekdays"><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div><div class="grid" id="calendarGrid"></div><p class="hint">اختاري يومًا لعرض تسجيلاته وتعديلها.</p><p class="legend">🟢 إنجاز جيد　🟡 بعض الإنجاز　🤎 عذر مسجل　⭐ أسبوع مكتمل</p></section>
+<section id="stats" class="panel"><h2>إحصائية الشهر</h2><div class="month"><button id="statsPrev">‹</button><b id="statsMonth"></b><button id="statsNext">›</button></div><div class="stats"><article>أيام سُجل فيها إنجاز<strong id="activeDays">٠</strong></article><article>متوسط الإنجاز<strong id="average">٠٪</strong></article><article>أيام العذر<strong id="excuseDays">٠</strong></article></div><h3>متابعة كل عبادة</h3><div id="taskStats" class="card"></div></section>
+<section id="stars" class="panel"><h2>حديقة النجوم</h2><div class="garden-intro">كل نجمة تذكير بأسبوع بذلتِ فيه جهدكِ. لا تُمحى النجوم السابقة إذا تعثّر أسبوع جديد.</div><div class="star-summary"><strong id="starCount">٠</strong><span>نجوم مكتسبة</span></div><div id="starGarden" class="star-garden"></div><div class="hint">تُمنح النجمة عند بلوغ متوسط إنجاز ٨٠٪ على الأقل خلال خمسة أيام مؤهلة أو أكثر من الأسبوع. لا تدخل أيام الحيض ضمن الأيام المؤهلة، ولا يدخل الصيام الاختياري في الحساب.</div></section>
+</main><footer>زاد القلوب ✦ بياناتك محفوظة على هذا الجهاز</footer><script src="./app.js"></script></body></html>
